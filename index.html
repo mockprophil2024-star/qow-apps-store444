@@ -1,445 +1,1152 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fil">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QOW Apps Store</title>
-<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1e1b4b">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed">
+<meta name="description" content="AlkansyaKo: personal na budget at expense tracker na gumagana kahit offline.">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="Bumili ng Windows at Android apps. Bayad via GCash.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<meta name="apple-mobile-web-app-title" content="AlkansyaKo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}</style>
+<title>AlkansyaKo</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f6fb;color:#0f172a;font:14px/1.5 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-[hidden]{display:none!important}
-.wrap{max-width:1100px;margin:0 auto;padding:16px}
-.hero{background:linear-gradient(120deg,#0f172a,#1e1b4b);color:#fff;border-radius:16px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.hero h1{margin:0;font-size:22px;letter-spacing:-.01em}
-.hero p{margin:4px 0 0;opacity:.75;font-size:13px}
-.cartbtn{background:#fff;color:#1e1b4b}
-.warn{background:#fffbeb;border:1px solid #f59e0b;color:#92400e;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:13px}
-.scam{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:13px}
-.trust{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.trust span{background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:#334155}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.05);margin-bottom:16px}
-h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:#64748b;margin:0 0 12px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{background:#fff;border:1px solid #e2e8f0;color:#0f172a}
-.filters button.on{background:#4338ca;border-color:#4338ca;color:#fff}
-input,select{font:inherit;font-size:14px;border:1px solid #e2e8f0;border-radius:9px;padding:9px 11px;color:#0f172a;background:#fff;min-width:0}
-input:focus,select:focus{outline:none;border-color:#4338ca;box-shadow:0 0 0 3px rgba(67,56,202,.15)}
-#search{flex:1;min-width:180px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.prod{margin:0;display:flex;flex-direction:column;gap:6px}
-.prod .top{display:flex;justify-content:space-between;align-items:center}
-.prod h3{margin:4px 0 0;font-size:16px}
-.prod p{margin:4px 0 8px;color:#475569;flex:1}
-.badge{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#4338ca;background:#eef2ff;border-radius:6px;padding:3px 8px}
-.pr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.price{font-size:18px;font-weight:800}
-.btns{display:flex;gap:6px}
-.muted{color:#64748b}.small{font-size:12px}
-button{font:inherit;font-weight:600;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;background:#4338ca;color:#fff}
-button:disabled{opacity:.45;cursor:not-allowed}
-button.sm{padding:6px 11px;font-size:12px}
-button.ghost{background:#fff;color:#0f172a;border:1px solid #e2e8f0}
-button.link{background:none;color:#dc2626;padding:4px 6px}
-.crow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
-.qty{display:flex;gap:8px;align-items:center}
-.qty button{padding:5px 11px}
-.qty span{min-width:22px;text-align:center;font-weight:700}
-.totalrow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:17px;font-weight:800}
-.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:#64748b}
-label input{color:#0f172a;font-weight:400;font-size:14px}
-.chk{flex-direction:row;align-items:flex-start;gap:8px;font-weight:500;color:#334155;margin-top:12px;font-size:13px}
-.chk input{margin-top:3px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.pay{display:grid;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px}
-.row2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.row2 span{color:#64748b;font-size:13px}
-.big{font-size:22px;font-weight:800}
-.code{font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:15px;letter-spacing:.04em;color:#4338ca}
-.steps{margin:12px 0 0;padding-left:20px}
-.steps li{margin:4px 0}
-details{border-top:1px solid #e2e8f0;padding:10px 0}
-details:first-of-type{border-top:0}
-summary{cursor:pointer;font-weight:600}
-details p,details li{color:#334155;font-size:13.5px}
-details ul{padding-left:20px;margin:8px 0}
-dialog{border:0;border-radius:16px;padding:0;width:min(520px,92vw);box-shadow:0 20px 50px rgba(15,23,42,.25)}
-dialog::backdrop{background:rgba(15,23,42,.5)}
-.dbody{padding:22px;position:relative}
-.x{position:absolute;top:10px;right:10px;background:#f1f5f9;color:#0f172a;padding:4px 10px}
-.dt{font-size:20px;text-transform:none;letter-spacing:0;color:#0f172a;margin:8px 0 4px}
-.sub{font-size:13px;margin:14px 0 4px;color:#0f172a}
-.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;z-index:10}
-.toast.show{opacity:1}
-footer{text-align:center;color:#64748b;font-size:12px;margin:20px 0 40px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.hero .logo{display:block;width:min(260px,75vw);height:auto;color:#fff;margin-bottom:8px}
+  /* Layout concept: a single scrolling dashboard column (max 880px) floating as
+     frosted-glass cards over a fixed, blurred aurora-gradient wallpaper. The live
+     clock sits top right; month navigation and Save As share one toolbar row. */
+  :root{
+    --bg:#ede9fe;
+    --bg-gradient:linear-gradient(135deg,#ddd6fe 0%,#bfdbfe 48%,#fbcfe8 100%);
+    --blob-a:#a78bfa;
+    --blob-b:#60a5fa;
+    --blob-c:#f9a8d4;
+    --fg:#211c35;
+    --fg-muted:rgba(33,28,53,.64);
+    --glass:rgba(255,255,255,.42);
+    --glass-strong:rgba(255,255,255,.66);
+    --glass-border:rgba(255,255,255,.65);
+    --pop:rgba(255,255,255,.9);
+    --shadow:0 10px 40px rgba(76,29,149,.16);
+    --accent:#7c3aed;
+    --accent-ink:#ffffff;
+    --danger:#be123c;
+    --success:#15803d;
+    --warn:#b45309;
+    --track:rgba(255,255,255,.45);
+    --input-bg:rgba(255,255,255,.55);
+    --input-border:rgba(33,28,53,.16);
+    --font-display:'Space Grotesk','Segoe UI',Roboto,sans-serif;
+    --font-body:'Inter','Segoe UI',Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#140f28;
+      --bg-gradient:linear-gradient(135deg,#2e1065 0%,#1e3a5f 48%,#701a42 100%);
+      --blob-a:#7c3aed;
+      --blob-b:#2563eb;
+      --blob-c:#be185d;
+      --fg:#f1edff;
+      --fg-muted:rgba(241,237,255,.66);
+      --glass:rgba(24,20,42,.46);
+      --glass-strong:rgba(24,20,42,.7);
+      --glass-border:rgba(255,255,255,.14);
+      --pop:rgba(30,24,52,.94);
+      --shadow:0 10px 40px rgba(0,0,0,.5);
+      --accent:#b794f6;
+      --accent-ink:#1a1030;
+      --danger:#fb7185;
+      --success:#4ade80;
+      --warn:#fbbf24;
+      --track:rgba(255,255,255,.14);
+      --input-bg:rgba(255,255,255,.08);
+      --input-border:rgba(255,255,255,.18);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#140f28;
+    --bg-gradient:linear-gradient(135deg,#2e1065 0%,#1e3a5f 48%,#701a42 100%);
+    --blob-a:#7c3aed;
+    --blob-b:#2563eb;
+    --blob-c:#be185d;
+    --fg:#f1edff;
+    --fg-muted:rgba(241,237,255,.66);
+    --glass:rgba(24,20,42,.46);
+    --glass-strong:rgba(24,20,42,.7);
+    --glass-border:rgba(255,255,255,.14);
+    --pop:rgba(30,24,52,.94);
+    --shadow:0 10px 40px rgba(0,0,0,.5);
+    --accent:#b794f6;
+    --accent-ink:#1a1030;
+    --danger:#fb7185;
+    --success:#4ade80;
+    --warn:#fbbf24;
+    --track:rgba(255,255,255,.14);
+    --input-bg:rgba(255,255,255,.08);
+    --input-border:rgba(255,255,255,.18);
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box;}
+  [hidden]{display:none!important;}
+  body{
+    margin:0;
+    min-height:100%;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:var(--font-body);
+    font-size:14px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:var(--font-display);}
+
+  .wallpaper{position:fixed;inset:0;z-index:-2;background-image:var(--bg-gradient);pointer-events:none;}
+  .blob{position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none;}
+  .blob-a{width:52vmax;height:52vmax;top:-18vmax;left:-14vmax;background:var(--blob-a);opacity:.55;}
+  .blob-b{width:42vmax;height:42vmax;bottom:-16vmax;right:-12vmax;background:var(--blob-b);opacity:.5;}
+  .blob-c{width:34vmax;height:34vmax;top:26vh;right:8vw;background:var(--blob-c);opacity:.3;}
+
+  .app{
+    max-width:880px;
+    margin:0 auto;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-block:22px 64px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    position:relative;
+  }
+
+  .glass{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:22px;
+    backdrop-filter:blur(22px) saturate(160%);
+    -webkit-backdrop-filter:blur(22px) saturate(160%);
+    box-shadow:var(--shadow);
+  }
+
+  /* Topbar: brand left, live clock right */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0;}
+  .brand-icon{color:var(--accent);flex-shrink:0;}
+  .brand-name{font-weight:700;font-size:1.3rem;line-height:1.1;}
+  .brand-tag{font-size:.72rem;color:var(--fg-muted);}
+
+  .clock{
+    margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px;
+    padding:9px 16px;border-radius:16px;text-align:right;
+  }
+  .clock-time{font-family:var(--font-display);font-weight:700;font-size:1.25rem;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .clock-date{font-size:.75rem;color:var(--fg-muted);white-space:nowrap;}
+  .d-short{display:none;}
+  .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--success);margin-right:8px;vertical-align:middle;animation:blink 2s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+  @media (prefers-reduced-motion:reduce){.live-dot{animation:none;}}
+  @media (max-width:520px){
+    .d-full{display:none;}
+    .d-short{display:inline;}
+    .clock{padding:8px 12px;}
+    .clock-time{font-size:1.05rem;}
+  }
+
+  /* Toolbar: month nav left, install + save right */
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .toolbar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto;justify-content:flex-end;}
+  .toolbar .btn{width:auto;padding:11px 16px;font-size:.84rem;}
+  .month-nav{display:flex;align-items:center;gap:4px;background:var(--glass);border:1px solid var(--glass-border);border-radius:999px;padding:5px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+  .month-nav span{font-weight:600;min-width:140px;text-align:center;font-variant-numeric:tabular-nums;font-size:.92rem;}
+  .icon-btn{width:30px;height:30px;border-radius:50%;border:none;background:transparent;color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+  .icon-btn:hover{background:var(--glass-strong);}
+
+  .menu-wrap{position:relative;}
+  .menu{
+    position:absolute;right:0;top:calc(100% + 8px);width:min(300px,calc(100vw - 32px));z-index:40;
+    padding:8px;display:flex;flex-direction:column;gap:2px;background:var(--pop);
+  }
+  .menu-head{font-size:.7rem;color:var(--fg-muted);padding:6px 10px 6px;text-transform:uppercase;letter-spacing:.07em;}
+  .menu-item{
+    display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;border:none;background:transparent;
+    color:var(--fg);font:inherit;cursor:pointer;text-align:left;width:100%;
+  }
+  .menu-item:hover,.menu-item:focus-visible{background:var(--glass);}
+  .menu-ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.04em;}
+  .menu-text{display:flex;flex-direction:column;gap:1px;min-width:0;}
+  .menu-title{font-weight:600;font-size:.9rem;}
+  .menu-sub{font-size:.74rem;color:var(--fg-muted);}
+
+  /* Overview */
+  .overview{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;padding:26px;}
+  @media (max-width:520px){.overview{padding:22px;gap:20px;}}
+  .ring-wrap{position:relative;width:148px;height:148px;flex-shrink:0;}
+  .ring-track{fill:none;stroke:var(--track);stroke-width:12;}
+  .ring-progress{fill:none;stroke:var(--accent);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .5s ease,stroke .3s ease;}
+  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:0 10px;}
+  .ring-eyebrow{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-muted);}
+  .ring-value{font-family:var(--font-display);font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .ring-sub{font-size:.68rem;color:var(--fg-muted);}
+  .stats{flex:1 1 220px;min-width:210px;display:flex;flex-direction:column;gap:13px;}
+  .stat-row{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;}
+  .stat-label{color:var(--fg-muted);font-size:.85rem;white-space:nowrap;}
+  .stat-value{font-family:var(--font-display);font-weight:600;font-size:1.08rem;font-variant-numeric:tabular-nums;}
+  .over-note{display:flex;align-items:center;gap:6px;color:var(--danger);font-size:.84rem;font-weight:600;}
+
+  /* Grid */
+  .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media (max-width:720px){.grid-two{grid-template-columns:1fr;}}
+
+  .card{padding:24px;}
+  .card h2{margin:0 0 16px;font-size:1.02rem;}
+
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+  .field label{font-size:.8rem;color:var(--fg-muted);font-weight:500;}
+  .field input,.field select{
+    font:inherit;font-size:.95rem;padding:10px 12px;border-radius:12px;
+    border:1px solid var(--input-border);background:var(--input-bg);color:var(--fg);
+    outline:none;width:100%;
+  }
+  .field input:focus,.field select:focus{border-color:var(--accent);}
+
+  .btn{
+    font:inherit;font-weight:600;font-size:.92rem;padding:11px 18px;border-radius:12px;border:none;
+    cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  }
+  .btn-primary{background:var(--accent);color:var(--accent-ink);}
+  .btn-ghost{background:var(--glass);color:var(--fg);border:1px solid var(--glass-border);width:auto;}
+  .btn-ghost:hover{background:var(--glass-strong);}
+  .btn-sm{padding:8px 14px;font-size:.82rem;}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  /* Category breakdown */
+  .cat-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--glass-border);}
+  .cat-row:last-child{border-bottom:none;}
+  .cat-icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .cat-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;}
+  .cat-top{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;}
+  .cat-name{font-weight:500;}
+  .cat-amt{color:var(--fg-muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .cat-bar{height:6px;border-radius:999px;background:var(--track);overflow:hidden;}
+  .cat-bar-fill{height:100%;border-radius:999px;transition:width .4s ease;}
+
+  /* Transactions */
+  .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap;}
+  .section-head h2{margin:0;}
+  .section-sub{font-size:.8rem;color:var(--fg-muted);}
+  .sample-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.78rem;color:var(--fg-muted);background:var(--glass-strong);border:1px solid var(--glass-border);border-radius:12px;padding:10px 12px;margin:10px 0 4px;}
+  .pill{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;background:var(--accent);color:var(--accent-ink);padding:2px 7px;border-radius:999px;flex-shrink:0;}
+  .tx-list{margin-top:4px;}
+  .tx-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--glass-border);}
+  .tx-row:last-child{border-bottom:none;}
+  .tx-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .tx-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
+  .tx-top{display:flex;align-items:center;gap:8px;}
+  .tx-note{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .tx-sub{display:flex;gap:8px;font-size:.78rem;color:var(--fg-muted);}
+  .tx-amount{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;}
+  .tx-delete{width:30px;height:30px;border-radius:50%;border:none;background:transparent;color:var(--fg-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .tx-delete:hover{background:var(--glass-strong);color:var(--danger);}
+  .empty-state{text-align:center;color:var(--fg-muted);padding:26px 0;font-size:.9rem;}
+
+  /* Modal */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(10,6,24,.4);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px;}
+  .modal{width:100%;max-width:360px;padding:24px;display:flex;flex-direction:column;gap:14px;background:var(--glass-strong);}
+  .modal h2{margin:0;font-size:1.05rem;}
+  .hint{font-size:.78rem;color:var(--fg-muted);margin:-6px 0 0;}
+  .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:4px;}
+  .modal-actions .btn{width:auto;}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));
+    transform:translate(-50%,130%);background:var(--glass-strong);border:1px solid var(--glass-border);
+    border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow);
+    transition:transform .3s ease;z-index:60;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    max-width:calc(100% - 32px);
+  }
+  .toast.show{transform:translate(-50%,0);}
+  .toast-msg{font-size:.88rem;}
+  .toast-action{background:none;border:none;color:var(--accent);font-weight:700;cursor:pointer;font:inherit;font-size:.88rem;flex-shrink:0;}
+
+  footer.credit{text-align:center;font-size:.74rem;color:var(--fg-muted);padding-top:4px;}
 </style>
+
+
 </head>
 <body>
-<div class="wrap">
+<div class="wallpaper" aria-hidden="true"></div>
+<div class="blob blob-a" aria-hidden="true"></div>
+<div class="blob blob-b" aria-hidden="true"></div>
+<div class="blob blob-c" aria-hidden="true"></div>
 
-<header class="hero">
-<div><h1 class="sr" id="storeName"></h1><svg class="logo" role="img" aria-label="QOW Apps Store" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 100" width="472" height="200" xmlns:c2pa="http://c2pa.org/manifest">
-<defs><linearGradient id="qg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#4338ca"/><stop offset=".55" stop-color="#db2777"/><stop offset="1" stop-color="#f59e0b"/>
-</linearGradient></defs>
-<g transform="translate(8 8) scale(0.1640625)">
-<rect width="512" height="512" rx="120" fill="url(#qg)"/>
-<path d="M204 178 A52 52 0 0 1 308 178" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
-<rect x="136" y="178" width="240" height="220" rx="32" fill="#fff"/>
-<rect x="204" y="236" width="44" height="44" rx="10" fill="#4338ca"/>
-<rect x="264" y="236" width="44" height="44" rx="10" fill="#db2777"/>
-<rect x="204" y="296" width="44" height="44" rx="10" fill="#f59e0b"/>
-<rect x="264" y="296" width="44" height="44" rx="10" fill="#10b981"/>
-</g>
-<path d="M125.015625 56.4296875C127.078125 56.4296875 129.033203125 56.0859375 130.81640625 55.419921875L133.416015625 58.513671875H140.26953125L135.45703125 52.5625C138.421875 49.76953125 140.2265625 45.537109375 140.2265625 40.015625C140.2265625 29.4453125 133.587890625 23.55859375 125.015625 23.55859375C116.400390625 23.55859375 109.76171875 29.4453125 109.76171875 40.015625C109.76171875 50.521484375 116.400390625 56.4296875 125.015625 56.4296875ZM122.6953125 44.591796875 126.541015625 49.640625C126.046875 49.7265625 125.552734375 49.76953125 125.015625 49.76953125C120.353515625 49.76953125 117.517578125 46.33203125 117.517578125 40.015625C117.517578125 33.677734375 120.353515625 30.21875 125.015625 30.21875C129.65625 30.21875 132.4921875 33.65625 132.4921875 40.015625C132.4921875 42.98046875 131.869140625 45.322265625 130.708984375 46.955078125L128.83984375 44.591796875ZM159.912109375 56.4296875C168.484375 56.4296875 175.123046875 50.564453125 175.123046875 40.015625C175.123046875 29.4453125 168.484375 23.55859375 159.912109375 23.55859375C151.296875 23.55859375 144.658203125 29.4453125 144.658203125 40.015625C144.658203125 50.521484375 151.296875 56.4296875 159.912109375 56.4296875ZM159.912109375 49.76953125C155.25 49.76953125 152.4140625 46.33203125 152.4140625 40.015625C152.4140625 33.677734375 155.25 30.21875 159.912109375 30.21875C164.552734375 30.21875 167.388671875 33.65625 167.388671875 40.015625C167.388671875 46.33203125 164.552734375 49.76953125 159.912109375 49.76953125ZM186.966796875 56.0H195.58203125L199.3203125 41.21875C199.921875 38.791015625 200.287109375 36.169921875 200.673828125 33.505859375C201.08203125 36.212890625 201.490234375 38.85546875 202.091796875 41.21875L205.830078125 56.0H214.423828125L222.974609375 23.98828125H214.57421875L211.416015625 38.146484375C210.771484375 41.111328125 210.255859375 44.720703125 209.76171875 48.115234375C209.203125 44.720703125 208.64453125 41.111328125 207.935546875 38.146484375L204.5625 23.98828125H196.849609375L193.455078125 38.146484375C192.74609375 41.154296875 192.1875 44.78515625 191.62890625 48.201171875C191.11328125 44.78515625 190.59765625 41.154296875 189.974609375 38.146484375L186.81640625 23.98828125H178.416015625Z" fill="#ffffff"/>
-<path d="M110.29296875 76.0H112.00390625L112.71875 73.837890625H115.982421875L116.7265625 76.0H118.443359375L115.326171875 67.26953125H113.33984375ZM113.134765625 72.578125 113.50390625 71.46484375C113.744140625 70.685546875 114.0078125 69.70703125 114.318359375 68.48828125C114.640625 69.6953125 114.916015625 70.662109375 115.173828125 71.46484375L115.5546875 72.578125ZM122.809375 76.0H124.373828125V73.046875H126.049609375C128.065234375 73.046875 129.14921875 71.833984375 129.14921875 70.158203125C129.14921875 68.494140625 128.0828125 67.26953125 126.073046875 67.26953125H122.809375ZM124.373828125 71.7578125V68.58203125H125.8328125C127.028125 68.58203125 127.549609375 69.2265625 127.549609375 70.158203125C127.549609375 71.08984375 127.028125 71.7578125 125.84453125 71.7578125ZM133.749609375 76.0H135.3140625V73.046875H136.98984375C139.00546875 73.046875 140.089453125 71.833984375 140.089453125 70.158203125C140.089453125 68.494140625 139.023046875 67.26953125 137.01328125 67.26953125H133.749609375ZM135.3140625 71.7578125V68.58203125H136.773046875C137.968359375 68.58203125 138.48984375 69.2265625 138.48984375 70.158203125C138.48984375 71.08984375 137.968359375 71.7578125 136.784765625 71.7578125ZM147.754296875 76.134765625C149.840234375 76.134765625 151.058984375 75.0859375 151.058984375 73.55078125C151.058984375 72.02734375 149.7875 71.353515625 148.492578125 71.04296875L147.678125 70.83203125C146.969140625 70.65625 146.18984375 70.36328125 146.18984375 69.630859375C146.18984375 68.96875 146.7875 68.482421875 147.771875 68.482421875C148.715234375 68.482421875 149.348046875 68.916015625 149.42421875 69.66015625H150.941796875C150.90078125 68.201171875 149.65859375 67.15234375 147.7953125 67.15234375C145.9671875 67.15234375 144.6078125 68.18359375 144.6078125 69.724609375C144.6078125 70.955078125 145.469140625 71.693359375 146.928125 72.068359375L147.918359375 72.326171875C148.86171875 72.572265625 149.49453125 72.859375 149.49453125 73.5390625C149.49453125 74.2890625 148.773828125 74.798828125 147.742578125 74.798828125C146.758203125 74.798828125 145.97890625 74.353515625 145.90859375 73.43359375H144.367578125C144.437890625 75.15625 145.72109375 76.134765625 147.754296875 76.134765625ZM164.98242187499997 76.134765625C167.06835937499997 76.134765625 168.28710937499997 75.0859375 168.28710937499997 73.55078125C168.28710937499997 72.02734375 167.01562499999997 71.353515625 165.72070312499997 71.04296875L164.90624999999997 70.83203125C164.19726562499997 70.65625 163.41796874999997 70.36328125 163.41796874999997 69.630859375C163.41796874999997 68.96875 164.01562499999997 68.482421875 164.99999999999997 68.482421875C165.94335937499997 68.482421875 166.57617187499997 68.916015625 166.65234374999997 69.66015625H168.16992187499997C168.12890624999997 68.201171875 166.88671874999997 67.15234375 165.02343749999997 67.15234375C163.19531249999997 67.15234375 161.83593749999997 68.18359375 161.83593749999997 69.724609375C161.83593749999997 70.955078125 162.69726562499997 71.693359375 164.15624999999997 72.068359375L165.14648437499997 72.326171875C166.08984374999997 72.572265625 166.72265624999997 72.859375 166.72265624999997 73.5390625C166.72265624999997 74.2890625 166.00195312499997 74.798828125 164.97070312499997 74.798828125C163.98632812499997 74.798828125 163.20703124999997 74.353515625 163.13671874999997 73.43359375H161.59570312499997C161.66601562499997 75.15625 162.94921874999997 76.134765625 164.98242187499997 76.134765625ZM172.53007812499996 68.587890625H175.22539062499996V76.0H176.78984374999996V68.587890625H179.47929687499996V67.26953125H172.53007812499996ZM187.78281249999995 76.1171875C190.06796874999995 76.1171875 191.78476562499995 74.458984375 191.78476562499995 71.640625C191.78476562499995 68.81640625 190.06796874999995 67.15234375 187.78281249999995 67.15234375C185.49179687499995 67.15234375 183.76914062499995 68.81640625 183.76914062499995 71.640625C183.76914062499995 74.453125 185.49179687499995 76.1171875 187.78281249999995 76.1171875ZM187.78281249999995 74.716796875C186.35312499999995 74.716796875 185.33945312499995 73.626953125 185.33945312499995 71.640625C185.33945312499995 69.642578125 186.35312499999995 68.552734375 187.78281249999995 68.552734375C189.20078124999995 68.552734375 190.20859374999995 69.63671875 190.20859374999995 71.640625C190.20859374999995 73.6328125 189.20078124999995 74.716796875 187.78281249999995 74.716796875ZM196.46718749999994 76.0H198.03164062499994V72.794921875H199.66054687499994L201.37734374999994 76.0H203.12929687499994L201.23671874999994 72.53125C202.26796874999994 72.12109375 202.80703124999994 71.248046875 202.80703124999994 70.064453125C202.80703124999994 68.400390625 201.74062499999994 67.26953125 199.73085937499994 67.26953125H196.46718749999994ZM198.03164062499994 71.5V68.58203125H199.49062499999994C200.68007812499994 68.58203125 201.20742187499994 69.1328125 201.20742187499994 70.064453125C201.20742187499994 70.990234375 200.68007812499994 71.5 199.50234374999994 71.5ZM207.49531249999993 76.0H213.19062499999993V74.681640625H209.05976562499993V72.244140625H212.86249999999993V70.943359375H209.05976562499993V68.587890625H213.16718749999993V67.26953125H207.49531249999993Z" fill="#ffffff" fill-opacity=".8"/>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0OWFmYWU2OC1kMTBhLTQ5ZTctYjAwMi0wZGM3ZGZjOGMxZjEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaAQPE3jLaZ9+sDtOCQ1ZTioAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiN2EzODNkMi1hZWI2LTQ4ZmItOTAxOS1jZjRlYTIyNWMxNGNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNop4hOIlwxsjW+7MYfN/BgoAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggBwLW8vRLMRC1kGVuSgt+EZ0fPvWLjRR6cn82PjrqKJKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaD4Ym5y9vZO1BSaBET6+6VEAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIP7Uolz5N9pXBS4KGfRphn1FLFXRBvw3Too03Y5Q8OLUZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSD8Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQ5YWZhZTY4LWQxMGEtNDllNy1iMDAyLTBkYzdkZmM4YzFmMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmFlNGVjYWZkLTkwYzgtNDIyOS04NmM1LTNjYjFlZGQ5MjJiY3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAHAtby9EsxELWQZW5KC34RnR8+9YuNFHpyfzY+OuookqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggilzL9dmFo/3CaURAMOzZni3SaNTD6W/F/4O+D8dhqmGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggFs14y0Uj15Ib2rhmM+AgO3vznzbUjCGGuU+6KTv3kBB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIEGbkjSfUOaL2IyHmxuIH+nTLhHRWBTF6IKvLKX1dYk7uZTIE/0aXCC80kbKJ6euQ/uezgZqkQT9siD1MHx7RY=</c2pa:manifest></metadata></svg><p>Bumili ng Windows at Android apps. Bayad via GCash.</p></div>
-<button class="cartbtn" id="installBtn" hidden>I-install ang app</button>
-<button class="cartbtn" id="cartTop">Cart (<span id="cartCount">0</span>)</button>
-</header>
+<div class="app">
 
-<div class="warn" id="setupWarn" hidden>Setup pa lang ang store na ito. Palitan muna ang GCash number, pangalan, at Messenger link sa CONFIG sa itaas ng file bago i-publish.</div>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>
+        <path d="M16 12h3"/>
+        <path d="M3 9h18"/>
+      </svg>
+      <div>
+        <div class="brand-name">AlkansyaKo</div>
+        <div class="brand-tag">Budget &amp; gastos tracker</div>
+      </div>
+    </div>
+    <time class="glass clock" id="clock" aria-label="Kasalukuyang petsa at oras">
+      <span class="clock-time"><span class="live-dot" aria-hidden="true"></span><span id="clockTime">--:--:--</span></span>
+      <span class="clock-date"><span class="d-full" id="clockDateFull"></span><span class="d-short" id="clockDateShort"></span></span>
+    </time>
+  </header>
 
-<div class="scam">Paalala: Hindi kami hihingi ng password o OTP. Magbayad lang sa GCash number na nakalagay sa page na ito.</div>
+  <div class="toolbar">
+    <div class="month-nav">
+      <button class="icon-btn" id="prevMonthBtn" type="button" aria-label="Nakaraang buwan">‹</button>
+      <span id="monthLabel">Disyembre 2026</span>
+      <button class="icon-btn" id="nextMonthBtn" type="button" aria-label="Susunod na buwan">›</button>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn btn-ghost" id="installBtn" type="button" hidden>
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9"/><path d="m6.5 8.8 3.5 3.5 3.5-3.5"/><path d="M4 14.5v1A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-1"/></svg>
+        I-install ang app
+      </button>
+      <div class="menu-wrap" id="saveWrap" hidden>
+        <button class="btn btn-primary" id="saveBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="saveMenu">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3.5h9.2L16 6.3V15.5A1.5 1.5 0 0 1 14.5 17h-9A1.5 1.5 0 0 1 4 15.5v-12Z"/><path d="M7 3.5v3.8h5.2V3.5"/><path d="M7 17v-5h6v5"/></svg>
+          I-save bilang
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>
+        </button>
+        <div class="glass menu" id="saveMenu" role="menu" aria-label="I-save bilang" hidden>
+          <div class="menu-head" id="saveMenuHead">Ulat ng buwan</div>
+          <button class="menu-item" type="button" role="menuitem" data-format="jpg">
+            <span class="menu-ico" style="background:#db2777">JPG</span>
+            <span class="menu-text"><span class="menu-title">Larawan (JPEG)</span><span class="menu-sub">Ulat na puwedeng i-share o i-print</span></span>
+          </button>
+          <button class="menu-item" type="button" role="menuitem" data-format="txt">
+            <span class="menu-ico" style="background:#2563eb">TXT</span>
+            <span class="menu-text"><span class="menu-title">Notepad (.txt)</span><span class="menu-sub">Simpleng text, bubukas sa Notepad</span></span>
+          </button>
+          <button class="menu-item" type="button" role="menuitem" data-format="csv">
+            <span class="menu-ico" style="background:#15803d">CSV</span>
+            <span class="menu-text"><span class="menu-title">CSV</span><span class="menu-sub">Para sa Excel at Google Sheets</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-<div class="trust">
-<span>Manual at tapat na bayad via GCash</span>
-<span>Download link via Messenger o email</span>
-<span>Support sa Messenger</span>
+  <section class="glass overview">
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 120 120" width="148" height="148" aria-hidden="true">
+        <circle class="ring-track" cx="60" cy="60" r="52"/>
+        <circle class="ring-progress" id="ringProgress" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/>
+      </svg>
+      <div class="ring-center">
+        <span class="ring-eyebrow">Natitira</span>
+        <span class="ring-value" id="remainingValue">₱0</span>
+        <span class="ring-sub" id="txCountLabel">0 transaksyon</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat-row">
+        <span class="stat-label">Buwanang budget</span>
+        <span style="display:flex;align-items:center;gap:8px;">
+          <span class="stat-value" id="budgetValue">₱0</span>
+          <button class="btn btn-ghost btn-sm" id="editBudgetBtn" type="button">Baguhin</button>
+        </span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Nagastos ngayong buwan</span>
+        <span class="stat-value" id="spentValue">₱0</span>
+      </div>
+      <div class="over-note" id="overNote" hidden>
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 7v4"/><circle cx="10" cy="13.5" r=".4" fill="currentColor"/><path d="M8.7 3.2a1.5 1.5 0 0 1 2.6 0l6.4 11.2a1.5 1.5 0 0 1-1.3 2.3H3.6a1.5 1.5 0 0 1-1.3-2.3L8.7 3.2Z"/></svg>
+        Lumagpas ka na sa budget ngayong buwan.
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-two">
+    <form class="glass card" id="expenseForm" novalidate>
+      <h2>Magdagdag ng gastos</h2>
+      <div class="field">
+        <label for="amountInput">Halaga (₱)</label>
+        <input type="number" id="amountInput" min="0.01" step="0.01" placeholder="hal. 150.00" required>
+      </div>
+      <div class="field">
+        <label for="categorySelect">Kategorya</label>
+        <select id="categorySelect"></select>
+      </div>
+      <div class="field">
+        <label for="noteInput">Tala (opsyonal)</label>
+        <input type="text" id="noteInput" maxlength="60" placeholder="hal. Jollibee lunch">
+      </div>
+      <div class="field">
+        <label for="dateInput">Petsa</label>
+        <input type="date" id="dateInput" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Idagdag ang gastos</button>
+    </form>
+
+    <div class="glass card">
+      <h2>Ayon sa kategorya</h2>
+      <div id="categoryList"></div>
+    </div>
+  </section>
+
+  <section class="glass card">
+    <div class="section-head">
+      <h2>Mga transaksyon</h2>
+      <span class="section-sub" id="txMonthLabel"></span>
+    </div>
+    <div class="sample-note" id="sampleNote" hidden>
+      <span>May mga halimbawang gastos pa sa listahan. Puwede mo itong tanggalin anumang oras.</span>
+      <button class="btn btn-ghost btn-sm" id="clearSamplesBtn" type="button">Tanggalin lahat ng sample</button>
+    </div>
+    <div class="tx-list" id="txList"></div>
+    <p class="empty-state" id="emptyState" hidden>Wala pang gastos ngayong buwan. Idagdag ang una mo sa itaas!</p>
+  </section>
+
+  <footer class="credit">Naka-save lokal sa device mo. Hindi ito napupunta sa internet.</footer>
 </div>
 
-<section class="card">
-<h2>Apps</h2>
-<div class="controls">
-<div class="filters"><button data-f="All" class="on">All</button><button data-f="Windows">Windows</button><button data-f="Android">Android</button></div>
-<input id="search" type="search" placeholder="Hanapin ang app..." aria-label="Hanapin ang app">
-<select id="sort" aria-label="Ayusin ayon sa">
-<option value="default">Default</option>
-<option value="low">Presyo: mababa muna</option>
-<option value="high">Presyo: mataas muna</option>
-<option value="name">Pangalan (A-Z)</option>
-</select>
-</div>
-<div class="grid" id="products"></div>
-</section>
-
-<section class="card" id="cartSec">
-<h2>Cart</h2>
-<div id="cartList"></div>
-<div class="totalrow"><span>Total</span><span id="cartTotal">₱0</span></div>
-<p class="muted small" id="maxNote"></p>
-<div class="actions"><button id="toCheckout">Checkout</button></div>
-</section>
-
-<section class="card" id="checkout" hidden>
-<h2>Checkout</h2>
-<div class="form">
-<label>Buong pangalan<input id="bName" autocomplete="name" placeholder="Juan Dela Cruz"></label>
-<label>Contact (mobile o Messenger name)<input id="bContact" placeholder="09xx xxx xxxx"></label>
-<label>Email (optional)<input id="bEmail" type="email" placeholder="you@email.com"></label>
-</div>
-<label class="chk"><input type="checkbox" id="agree"> <span>Nabasa ko at sang-ayon ako sa Terms at Refund Policy sa ibaba.</span></label>
-<div class="actions"><button id="payBtn">Continue to payment</button></div>
-</section>
-
-<section class="card" id="payment" hidden>
-<h2>Bayad via GCash</h2>
-<div class="pay">
-<div class="row2"><span>Eksaktong amount</span><b class="big" id="payAmount"></b><button class="ghost sm" id="copyAmt">Copy amount</button></div>
-<div class="row2"><span>GCash number</span><b id="gNum"></b><button class="ghost sm" id="copyNum">Copy number</button></div>
-<div class="row2"><span>Pangalan sa GCash</span><b id="gName"></b></div>
-<div class="row2"><span>Order code</span><b class="code" id="oCode"></b></div>
-</div>
-<ol class="steps">
-<li>Siguraduhing tugma ang pangalan sa GCash bago magpadala.</li>
-<li>Magpadala ng eksaktong amount sa GCash number sa itaas.</li>
-<li>Ilagay ang GCash reference number sa ibaba.</li>
-<li>Pindutin ang "Copy order" o "Buksan ang Messenger" at i-send sa seller.</li>
-<li>Ipapadala ang download link pagkatapos ma-confirm ang bayad.</li>
-</ol>
-<div class="form" style="margin-top:14px"><label>GCash reference no. (hindi bababa sa 8 numero)<input id="refNo" inputmode="numeric" placeholder="Halimbawa: 1234 567 890"></label></div>
-<div class="actions"><button id="copyOrder">Copy order</button><button class="ghost" id="openMsgr">Buksan ang Messenger</button><button class="ghost" id="doneBtn">Tapos na</button></div>
-</section>
-
-<section class="card">
-<h2>Mga order ko (sa device na ito)</h2>
-<div id="history"></div>
-</section>
-
-<section class="card">
-<h2>Mga madalas itanong</h2>
-<details>
-<summary>Paano magbayad?</summary>
-<p>Magpadala ng eksaktong amount sa GCash number na nakalagay sa checkout, ilagay ang reference number, at i-send ang order sa Messenger.</p>
-</details>
-<details>
-<summary>Kailan ko makukuha ang app?</summary>
-<p>Pagkatapos ma-confirm ang bayad, ipapadala ang download link sa Messenger o email mo.</p>
-</details>
-<details>
-<summary>Paano ko malalaman kung kaya ng PC ko?</summary>
-<p>Tingnan ang Requirements sa Details ng bawat app bago bumili.</p>
-</details>
-<details>
-<summary>Nagkamali ako ng bayad. Ano ang gagawin?</summary>
-<p>Mag-message sa support sa Messenger at ibigay ang order code at GCash reference number.</p>
-</details>
-<details>
-<summary>Ligtas ba ang bayad?</summary>
-<p>Magbayad lang sa GCash number na nakalagay sa page na ito. Hindi kami hihingi ng password o OTP.</p>
-</details>
-</section>
-
-<section class="card">
-<h2>Terms at Refund Policy</h2>
-<details>
-<summary>Basahin ang Terms</summary>
-<ul>
-<li><b>Lisensya:</b> Bawat app ay may lisensya para sa 1 computer, maliban kung nakasaad sa Details ng product.</li>
-<li><b>Bawal:</b> Pag-resell, pag-share ng download link sa iba, at pag-reverse engineer ng app.</li>
-<li><b>Refund:</b> Hindi nire-refund ang digital product pagkatapos itong ma-download o magamit, maliban kung may teknikal na depekto na hindi naayos ng seller.</li>
-<li><b>Pagpapadala:</b> Ipapadala ang download link pagkatapos ma-confirm ang bayad sa GCash.</li>
-<li><b>Privacy:</b> Gagamitin lang ang pangalan at contact mo para sa order at support.</li>
-</ul>
-</details>
-</section>
-
-<footer>Manual ang pag-verify ng bayad. &copy; <span id="year"></span> <span id="footName"></span>. Lahat ng karapatan ay nakalaan.</footer>
+<div class="modal-backdrop" id="budgetBackdrop" hidden>
+  <form class="glass modal" id="budgetForm">
+    <h2>Itakda ang buwanang budget</h2>
+    <div class="field">
+      <label for="budgetInput">Halaga (₱)</label>
+      <input type="number" id="budgetInput" min="0" step="0.01" required>
+    </div>
+    <p class="hint">Tip: Subukan ang 50/30/20 na paraan. 50% pangangailangan, 30% gusto, 20% savings.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="cancelBudgetBtn">Kanselahin</button>
+      <button type="submit" class="btn btn-primary">I-save</button>
+    </div>
+  </form>
 </div>
 
-<dialog id="dlg">
-<div class="dbody">
-<button class="x" id="dlgX" aria-label="Isara">✕</button>
-<div id="dlgContent"></div>
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast-msg" id="toastMsg"></span>
+  <button class="toast-action" id="toastAction" type="button" hidden></button>
 </div>
-</dialog>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const CONFIG={
-  storeName:'QOW Apps Store',
-  gcashName:'Your Name',                       // palitan: pangalan sa GCash account
-  gcashNumber:'09XX XXX XXXX',                 // palitan: GCash number mo
-  messengerUrl:'https://m.me/YourPageName',    // palitan: Messenger link ng page mo
-  maxQty:10,                                   // pinakamataas na bilang bawat item
-  currency:'₱'
-};
-const CATALOG=[
-  {id:'qow-quote-win',name:'QOW Price Quotation',platform:'Windows',version:'1.0.0',price:499,
-   desc:'Price quotation app para sa sublimation shop. Gumawa ng quote, mag-track ng bayad, at makita ang tubo.',
-   features:['Quotation na may maraming produkto','Sq ft at sq in calculator','Bulk discount, rush fee, at VAT 12%','Downpayment at balance tracking','Saved quotes at dashboard','English at Filipino','Gumagana kahit walang internet'],
-   requirements:'Windows 10 o 11 (64-bit)'},
-  {id:'sample-android',name:'Sample Android App',platform:'Android',version:'1.0',price:199,
-   desc:'Halimbawang Android app. Palitan ng sarili mong app.',
-   features:['Halimbawang feature 1','Halimbawang feature 2'],
-   requirements:'Android 8.0 pataas'}
-];
+(function(){
+  'use strict';
 
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const peso=n=>CONFIG.currency+Number(n).toLocaleString('en-PH',{maximumFractionDigits:2});
-const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PH_MOBILE=/^(09\d{9}|\+639\d{9})$/;
-const SETUP_OK=!/XX|YourPage|Your Name/.test(CONFIG.gcashNumber+CONFIG.messengerUrl+CONFIG.gcashName);
-const HKEY='qow-store-orders';
+  var STORAGE_KEY = 'alkansyako.v1';
+  var PHP = new Intl.NumberFormat('en-PH', { style:'currency', currency:'PHP', maximumFractionDigits:2 });
+  var MONTHS = ['Enero','Pebrero','Marso','Abril','Mayo','Hunyo','Hulyo','Agosto','Setyembre','Oktubre','Nobyembre','Disyembre'];
+  var MONTHS_SHORT = ['Ene','Peb','Mar','Abr','May','Hun','Hul','Ago','Set','Okt','Nob','Dis'];
+  var DAYS = ['Linggo','Lunes','Martes','Miyerkules','Huwebes','Biyernes','Sabado'];
+  var DAYS_SHORT = ['Lin','Lun','Mar','Miy','Huw','Biy','Sab'];
+  var IN_CLAUDE = typeof window.claude !== 'undefined' && !!window.claude && typeof window.claude.use === 'function';
+  var IS_STANDALONE = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  var MIME = { jpg:'image/jpeg', txt:'text/plain;charset=utf-8', csv:'text/csv;charset=utf-8' };
 
-let filter='All', query='', sort='default', order=null, orderKey='', tt;
-let cart=[];
-try{
-  const saved=JSON.parse(localStorage.getItem('qow-store-cart')||'[]');
-  if(Array.isArray(saved))cart=saved.filter(c=>CATALOG.some(p=>p.id===c.id)&&c.qty>0&&c.qty<=CONFIG.maxQty);
-}catch(e){cart=[];}
-
-const total=()=>cart.reduce((a,c)=>{const p=CATALOG.find(x=>x.id===c.id);return a+(p?p.price*c.qty:0)},0);
-const refDigits=()=>$('refNo').value.replace(/\D/g,'');
-const toast=m=>{const el=$('toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2400)};
-function validContact(v){const c=v.replace(/[\s-]/g,'');return PH_MOBILE.test(c)||/^[A-Za-z0-9._ ]{3,}$/.test(v);}
-function makeCode(){const a=new Uint32Array(1);window.crypto.getRandomValues(a);return 'QOW-'+a[0].toString(36).toUpperCase().padStart(6,'0').slice(-6);}
-
-async function copyText(txt){
-  try{await navigator.clipboard.writeText(txt);return true;}catch(e){
-    const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
-    let ok=false;try{ok=document.execCommand('copy');}catch(e2){}
-    ta.remove();return ok;
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function todayISO(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function fmtTime(d){
+    var h = d.getHours(), ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    return pad(h)+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+' '+ap;
   }
-}
+  function fmtDateLong(d){ return DAYS[d.getDay()]+', '+MONTHS[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear(); }
+  function fmtDateShort(d){ return DAYS_SHORT[d.getDay()]+', '+MONTHS_SHORT[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear(); }
 
-function visibleProducts(){
-  let list=CATALOG.filter(p=>(filter==='All'||p.platform===filter)&&(!query||(p.name+' '+p.desc).toLowerCase().includes(query)));
-  if(sort==='low')list=[...list].sort((a,b)=>a.price-b.price);
-  else if(sort==='high')list=[...list].sort((a,b)=>b.price-a.price);
-  else if(sort==='name')list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
-  return list;
-}
-
-function renderProducts(){
-  const list=visibleProducts();
-  $('products').innerHTML=list.map(p=>`<article class="card prod">
-<div class="top"><span class="badge">${esc(p.platform)}</span><span class="muted small">v${esc(p.version)}</span></div>
-<h3>${esc(p.name)}</h3>
-<p>${esc(p.desc)}</p>
-<div class="pr"><span class="price">${peso(p.price)}</span>
-<div class="btns"><button class="ghost sm" data-details="${esc(p.id)}">Details</button><button class="sm" data-add="${esc(p.id)}">Add to cart</button></div></div>
-</article>`).join('')||'<p class="muted">Walang app na tumugma sa search o filter.</p>';
-  document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===filter));
-}
-
-function showDetails(id){
-  const p=CATALOG.find(x=>x.id===id);if(!p)return;
-  $('dlgContent').innerHTML=`<span class="badge">${esc(p.platform)}</span>
-<h2 class="dt">${esc(p.name)}</h2><div class="muted small">Version ${esc(p.version)}</div>
-<p>${esc(p.desc)}</p>
-<div class="sub">Mga feature</div><ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
-<div class="sub">Requirements</div><p>${esc(p.requirements)}</p>
-<div class="pr" style="margin-top:14px"><span class="price">${peso(p.price)}</span><button data-add="${esc(p.id)}">Add to cart</button></div>`;
-  const d=$('dlg');if(d.showModal)d.showModal();else d.setAttribute('open','');
-}
-function closeDetails(){const d=$('dlg');if(d.close)d.close();else d.removeAttribute('open');}
-
-function addToCart(id){
-  const c=cart.find(x=>x.id===id);
-  if(c){
-    if(c.qty>=CONFIG.maxQty){toast(`Maximum ${CONFIG.maxQty} bawat item.`);return;}
-    c.qty++;
-  }else cart.push({id,qty:1});
-  renderCart();toast('Naidagdag sa cart');
-}
-function changeQty(id,d){
-  const c=cart.find(x=>x.id===id);if(!c)return;
-  if(d>0&&c.qty>=CONFIG.maxQty){toast(`Maximum ${CONFIG.maxQty} bawat item.`);return;}
-  c.qty+=d;if(c.qty<1)cart=cart.filter(x=>x.id!==id);
-  renderCart();
-}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);renderCart();}
-
-function renderCart(){
-  if(order&&orderKey!==JSON.stringify(cart)){
-    order=null;$('payment').hidden=true;
-    toast('Nagbago ang cart. Ulitin ang checkout.');
+  function rr(c,x,y,w,h,r){
+    c.beginPath();
+    c.moveTo(x+r,y);
+    c.arcTo(x+w,y,x+w,y+h,r);
+    c.arcTo(x+w,y+h,x,y+h,r);
+    c.arcTo(x,y+h,x,y,r);
+    c.arcTo(x,y,x+w,y,r);
+    c.closePath();
   }
-  $('cartList').innerHTML=cart.length?cart.map(c=>{const p=CATALOG.find(x=>x.id===c.id);return `<div class="crow">
-<div><b>${esc(p.name)}</b><div class="muted small">${esc(p.platform)} · ${peso(p.price)} bawat isa</div></div>
-<div class="qty"><button data-dec="${esc(p.id)}" aria-label="Bawasan">−</button><span>${c.qty}</span><button data-inc="${esc(p.id)}" aria-label="Dagdagan">+</button><button class="link" data-rm="${esc(p.id)}">Alisin</button></div>
-</div>`}).join(''):'<p class="muted">Walang laman ang cart.</p>';
-  $('cartTotal').textContent=peso(total());
-  $('toCheckout').disabled=!cart.length;
-  $('cartCount').textContent=cart.reduce((a,c)=>a+c.qty,0);
-  try{localStorage.setItem('qow-store-cart',JSON.stringify(cart));}catch(e){}
+
+  function svgIcon(inner){
+    return '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">'+inner+'</svg>';
+  }
+  var ICONS = {
+    pagkain: svgIcon('<circle cx="10" cy="10" r="6.5" fill="none" stroke="#fff" stroke-width="1.6"/><line x1="4.5" y1="10" x2="15.5" y2="10" stroke="#fff" stroke-width="1.6"/>'),
+    transportasyon: svgIcon('<rect x="3" y="7" width="14" height="6" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="7" cy="15" r="1.5" fill="#fff"/><circle cx="13" cy="15" r="1.5" fill="#fff"/>'),
+    bills: svgIcon('<polygon points="11,2 5,11 9,11 8,18 15,8 10,8" fill="#fff"/>'),
+    grocery: svgIcon('<rect x="4" y="9" width="12" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="1.6"/><line x1="7" y1="9" x2="8.5" y2="4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><line x1="13" y1="9" x2="11.5" y2="4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>'),
+    libangan: svgIcon('<polygon points="10,2 12.4,7.6 18.5,8.1 13.8,12 15.3,18 10,14.6 4.7,18 6.2,12 1.5,8.1 7.6,7.6" fill="#fff"/>'),
+    iba: svgIcon('<rect x="3" y="7" width="14" height="10" rx="1" fill="none" stroke="#fff" stroke-width="1.6"/><line x1="3" y1="7" x2="17" y2="7" stroke="#fff" stroke-width="1.6"/><line x1="10" y1="7" x2="10" y2="17" stroke="#fff" stroke-width="1.6"/>')
+  };
+  var CATEGORIES = {
+    pagkain:{ label:'Pagkain', color:'#fb923c', icon:ICONS.pagkain },
+    transportasyon:{ label:'Transportasyon', color:'#60a5fa', icon:ICONS.transportasyon },
+    bills:{ label:'Bills & Utilities', color:'#f59e0b', icon:ICONS.bills },
+    grocery:{ label:'Grocery', color:'#34d399', icon:ICONS.grocery },
+    libangan:{ label:'Libangan', color:'#f472b6', icon:ICONS.libangan },
+    iba:{ label:'Iba pa', color:'#94a3b8', icon:ICONS.iba }
+  };
+
+  function seedState(){
+    var now = new Date(), y = now.getFullYear(), m = now.getMonth();
+    function day(d){ return y+'-'+pad(m+1)+'-'+pad(d); }
+    return {
+      budget: 15000,
+      transactions: [
+        { id:'s1', amount:185,  category:'pagkain',        note:'Jollibee lunch',          date: day(2),  sample:true },
+        { id:'s2', amount:450,  category:'transportasyon',  note:'Grab papuntang office',   date: day(4),  sample:true },
+        { id:'s3', amount:1200, category:'bills',           note:'Kuryente (Meralco)',      date: day(5),  sample:true },
+        { id:'s4', amount:860,  category:'grocery',         note:'Lingguhang grocery',      date: day(7),  sample:true },
+        { id:'s5', amount:350,  category:'libangan',        note:'Netflix + Spotify',       date: day(10), sample:true },
+        { id:'s6', amount:220,  category:'pagkain',         note:'Kainan sa labas',         date: day(12), sample:true }
+      ]
+    };
+  }
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        var parsed = JSON.parse(raw);
+        if(parsed && Array.isArray(parsed.transactions) && typeof parsed.budget==='number') return parsed;
+      }
+    }catch(e){}
+    return seedState();
+  }
+  function saveState(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+
+  var state = loadState();
+  var viewDate = new Date();
+  var toastTimer = null;
+  var dateTouched = false;
+  var lastToday = todayISO();
+
+  function $(id){ return document.getElementById(id); }
+  var monthLabelEl = $('monthLabel');
+  var txMonthLabelEl = $('txMonthLabel');
+  var ringProgressEl = $('ringProgress');
+  var remainingValueEl = $('remainingValue');
+  var txCountLabelEl = $('txCountLabel');
+  var budgetValueEl = $('budgetValue');
+  var spentValueEl = $('spentValue');
+  var overNoteEl = $('overNote');
+  var categoryListEl = $('categoryList');
+  var txListEl = $('txList');
+  var emptyStateEl = $('emptyState');
+  var sampleNoteEl = $('sampleNote');
+  var categorySelectEl = $('categorySelect');
+  var dateInputEl = $('dateInput');
+  var amountInputEl = $('amountInput');
+  var noteInputEl = $('noteInput');
+  var budgetBackdropEl = $('budgetBackdrop');
+  var budgetInputEl = $('budgetInput');
+  var toastEl = $('toast');
+  var toastMsgEl = $('toastMsg');
+  var toastActionEl = $('toastAction');
+  var clockEl = $('clock');
+  var clockTimeEl = $('clockTime');
+  var clockDateFullEl = $('clockDateFull');
+  var clockDateShortEl = $('clockDateShort');
+  var saveWrapEl = $('saveWrap');
+  var saveBtnEl = $('saveBtn');
+  var saveMenuEl = $('saveMenu');
+  var saveMenuHeadEl = $('saveMenuHead');
+  var installBtnEl = $('installBtn');
+
+  Object.keys(CATEGORIES).forEach(function(key){
+    var opt = document.createElement('option');
+    opt.value = key;
+    opt.textContent = CATEGORIES[key].label;
+    categorySelectEl.appendChild(opt);
+  });
+
+  var RING_CIRCUMFERENCE = 2 * Math.PI * 52;
+  ringProgressEl.setAttribute('stroke-dasharray', String(RING_CIRCUMFERENCE));
+
+  function monthKey(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1); }
+  function monthLabel(d){ return MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+  function currentMonthTx(){
+    var mk = monthKey(viewDate);
+    return state.transactions.filter(function(t){ return t.date.slice(0,7) === mk; });
+  }
+  function formatDateShort(iso){
+    var parts = iso.split('-');
+    var mIdx = parseInt(parts[1],10) - 1;
+    var day = parseInt(parts[2],10);
+    return MONTHS_SHORT[mIdx] + ' ' + day;
+  }
+
+  /* ---------- Live clock ---------- */
+  function tick(){
+    var now = new Date();
+    clockTimeEl.textContent = fmtTime(now);
+    clockDateFullEl.textContent = fmtDateLong(now);
+    clockDateShortEl.textContent = fmtDateShort(now);
+    clockEl.setAttribute('datetime', now.toISOString());
+    var t = todayISO();
+    if(t !== lastToday){
+      if(!dateTouched) dateInputEl.value = t;
+      lastToday = t;
+    }
+  }
+  function startClock(){
+    tick();
+    (function loop(){
+      setTimeout(function(){ tick(); loop(); }, 1000 - (Date.now() % 1000) + 5);
+    })();
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) tick(); });
+  }
+
+  /* ---------- Rendering ---------- */
+  function render(){
+    monthLabelEl.textContent = monthLabel(viewDate);
+    txMonthLabelEl.textContent = monthLabel(viewDate);
+    var txs = currentMonthTx();
+    var spent = txs.reduce(function(s,t){ return s + t.amount; }, 0);
+    renderOverview(spent, txs.length);
+    renderCategories(txs, spent);
+    renderTransactions(txs);
+  }
+
+  function renderOverview(spent, count){
+    var budget = state.budget;
+    var remaining = budget - spent;
+    budgetValueEl.textContent = PHP.format(budget);
+    spentValueEl.textContent = PHP.format(spent);
+    var remStr = PHP.format(remaining);
+    remainingValueEl.textContent = remStr;
+    remainingValueEl.style.fontSize = remStr.length <= 8 ? '1.3rem' : remStr.length <= 10 ? '1.1rem' : remStr.length <= 12 ? '.95rem' : '.82rem';
+    txCountLabelEl.textContent = count + (count===1 ? ' transaksyon' : ' na transaksyon');
+    var pct = budget > 0 ? Math.min(spent / budget, 1) : (spent > 0 ? 1 : 0);
+    ringProgressEl.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - pct));
+    var color = 'var(--success)';
+    if(spent > budget) color = 'var(--danger)';
+    else if(pct >= 0.7) color = 'var(--warn)';
+    ringProgressEl.style.stroke = color;
+    remainingValueEl.style.color = spent > budget ? 'var(--danger)' : 'var(--fg)';
+    overNoteEl.hidden = spent <= budget;
+  }
+
+  function renderCategories(txs, spent){
+    var sums = {};
+    Object.keys(CATEGORIES).forEach(function(k){ sums[k] = 0; });
+    txs.forEach(function(t){ sums[t.category] = (sums[t.category] || 0) + t.amount; });
+    var max = 1;
+    Object.keys(sums).forEach(function(k){ if(sums[k] > max) max = sums[k]; });
+
+    categoryListEl.innerHTML = '';
+    Object.keys(CATEGORIES).forEach(function(key){
+      var cat = CATEGORIES[key];
+      var amt = sums[key] || 0;
+      var pct = spent > 0 ? Math.round((amt / spent) * 100) : 0;
+      var row = document.createElement('div');
+      row.className = 'cat-row';
+      row.innerHTML =
+        '<div class="cat-icon" style="background:'+cat.color+'">'+cat.icon+'</div>'+
+        '<div class="cat-info">'+
+          '<div class="cat-top"><span class="cat-name"></span><span class="cat-amt"></span></div>'+
+          '<div class="cat-bar"><div class="cat-bar-fill" style="width:'+Math.round((amt/max)*100)+'%;background:'+cat.color+'"></div></div>'+
+        '</div>';
+      row.querySelector('.cat-name').textContent = cat.label;
+      row.querySelector('.cat-amt').textContent = PHP.format(amt) + (spent > 0 ? ' · ' + pct + '%' : '');
+      categoryListEl.appendChild(row);
+    });
+  }
+
+  function renderTransactions(txs){
+    var sorted = txs.slice().sort(function(a,b){
+      if(a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return String(a.id) < String(b.id) ? 1 : -1;
+    });
+    txListEl.innerHTML = '';
+    var hasSample = sorted.some(function(t){ return t.sample; });
+    sampleNoteEl.hidden = !hasSample;
+    emptyStateEl.hidden = sorted.length > 0;
+
+    sorted.forEach(function(t){
+      var cat = CATEGORIES[t.category] || CATEGORIES.iba;
+      var row = document.createElement('div');
+      row.className = 'tx-row';
+      row.innerHTML =
+        '<div class="tx-icon" style="background:'+cat.color+'">'+cat.icon+'</div>'+
+        '<div class="tx-main">'+
+          '<div class="tx-top"><span class="tx-note"></span>'+(t.sample ? '<span class="pill">Halimbawa</span>' : '')+'</div>'+
+          '<div class="tx-sub"><span class="tx-cat"></span><span class="tx-date"></span></div>'+
+        '</div>'+
+        '<div class="tx-amount"></div>'+
+        '<button class="tx-delete" type="button" aria-label="Tanggalin ang gastos"></button>';
+      row.querySelector('.tx-delete').setAttribute('data-id', t.id);
+      row.querySelector('.tx-delete').innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M8 6V4.5A1.5 1.5 0 0 1 9.5 3h1A1.5 1.5 0 0 1 12 4.5V6M6 6l.6 10a1.5 1.5 0 0 0 1.5 1.4h3.8a1.5 1.5 0 0 0 1.5-1.4L14 6"/></svg>';
+      row.querySelector('.tx-note').textContent = t.note || cat.label;
+      row.querySelector('.tx-cat').textContent = cat.label;
+      row.querySelector('.tx-date').textContent = formatDateShort(t.date);
+      row.querySelector('.tx-amount').textContent = PHP.format(t.amount);
+      txListEl.appendChild(row);
+    });
+  }
+
+  function showToast(message, opts){
+    opts = opts || {};
+    clearTimeout(toastTimer);
+    toastMsgEl.textContent = message;
+    if(opts.actionLabel){
+      toastActionEl.hidden = false;
+      toastActionEl.textContent = opts.actionLabel;
+      toastActionEl.onclick = function(){ if(opts.onAction) opts.onAction(); hideToast(); };
+    } else {
+      toastActionEl.hidden = true;
+      toastActionEl.onclick = null;
+    }
+    toastEl.classList.add('show');
+    toastTimer = setTimeout(hideToast, opts.duration || 4500);
+  }
+  function hideToast(){ toastEl.classList.remove('show'); }
+
+  function deleteTransaction(id){
+    var idx = -1;
+    for(var i=0;i<state.transactions.length;i++){ if(String(state.transactions[i].id)===String(id)){ idx=i; break; } }
+    if(idx === -1) return;
+    var removed = state.transactions.splice(idx,1)[0];
+    saveState();
+    render();
+    showToast('Tinanggal ang gastos.', {
+      actionLabel:'I-undo',
+      onAction:function(){ state.transactions.push(removed); saveState(); render(); }
+    });
+  }
+
+  function clearSamples(){
+    var removed = state.transactions.filter(function(t){ return t.sample; });
+    if(!removed.length) return;
+    state.transactions = state.transactions.filter(function(t){ return !t.sample; });
+    saveState();
+    render();
+    showToast('Tinanggal ang ' + removed.length + ' halimbawa.', {
+      actionLabel:'I-undo',
+      onAction:function(){ state.transactions = state.transactions.concat(removed); saveState(); render(); }
+    });
+  }
+
+  function genId(){ return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8); }
+
+  /* ---------- Events ---------- */
+  dateInputEl.addEventListener('input', function(){ dateTouched = true; });
+
+  $('expenseForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var amount = parseFloat(amountInputEl.value);
+    if(!(amount > 0)){ amountInputEl.focus(); return; }
+    var category = categorySelectEl.value || 'iba';
+    var note = noteInputEl.value.trim().slice(0,60);
+    var date = (dateTouched && dateInputEl.value) ? dateInputEl.value : todayISO();
+    state.transactions.push({ id:genId(), amount:amount, category:category, note:note, date:date, sample:false });
+    saveState();
+    amountInputEl.value = '';
+    noteInputEl.value = '';
+    dateTouched = false;
+    dateInputEl.value = todayISO();
+    var vd = date.slice(0,7);
+    if(vd !== monthKey(viewDate)){
+      var p = date.split('-');
+      viewDate = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, 1);
+    }
+    render();
+    showToast('Naidagdag ang gastos.');
+    amountInputEl.focus();
+  });
+
+  txListEl.addEventListener('click', function(e){
+    var btn = e.target.closest('.tx-delete');
+    if(btn) deleteTransaction(btn.getAttribute('data-id'));
+  });
+
+  $('clearSamplesBtn').addEventListener('click', clearSamples);
+
+  $('prevMonthBtn').addEventListener('click', function(){
+    viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth()-1, 1);
+    render();
+  });
+  $('nextMonthBtn').addEventListener('click', function(){
+    viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth()+1, 1);
+    render();
+  });
+
+  $('editBudgetBtn').addEventListener('click', function(){
+    budgetInputEl.value = state.budget;
+    budgetBackdropEl.hidden = false;
+    budgetInputEl.focus();
+  });
+  $('cancelBudgetBtn').addEventListener('click', function(){ budgetBackdropEl.hidden = true; });
+  budgetBackdropEl.addEventListener('click', function(e){ if(e.target === budgetBackdropEl) budgetBackdropEl.hidden = true; });
+  $('budgetForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = parseFloat(budgetInputEl.value);
+    if(!(val >= 0)) return;
+    state.budget = val;
+    saveState();
+    budgetBackdropEl.hidden = true;
+    render();
+    showToast('Na-update ang buwanang budget.');
+  });
+
+  /* ---------- Save As: report data ---------- */
+  function monthData(){
+    var txs = currentMonthTx().slice().sort(function(a,b){
+      if(a.date !== b.date) return a.date < b.date ? -1 : 1;
+      return String(a.id) < String(b.id) ? -1 : 1;
+    });
+    var spent = txs.reduce(function(s,t){ return s + t.amount; }, 0);
+    var sums = {};
+    Object.keys(CATEGORIES).forEach(function(k){ sums[k] = 0; });
+    txs.forEach(function(t){ sums[t.category] = (sums[t.category] || 0) + t.amount; });
+    return {
+      key: monthKey(viewDate), label: monthLabel(viewDate), txs: txs, sums: sums,
+      spent: spent, budget: state.budget, remaining: state.budget - spent, now: new Date()
+    };
+  }
+
+  /* CSV */
+  function csvCell(v){
+    var s = String(v);
+    if(/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    if(/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g,'""') + '"';
+    return s;
+  }
+  function buildCsv(d){
+    var rows = [['Petsa','Kategorya','Tala','Halaga (PHP)']];
+    d.txs.forEach(function(t){
+      var cat = CATEGORIES[t.category] || CATEGORIES.iba;
+      rows.push([t.date, cat.label, t.note || '', t.amount.toFixed(2)]);
+    });
+    return '﻿' + rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  }
+
+  /* Notepad text */
+  function padR(s,n){ s = String(s); return s.length >= n ? s : s + new Array(n - s.length + 1).join(' '); }
+  function padL(s,n){ s = String(s); return s.length >= n ? s : new Array(n - s.length + 1).join(' ') + s; }
+  function buildTxt(d){
+    var W = 60, L = [];
+    var eq = new Array(W+1).join('='), dash = new Array(W+1).join('-');
+    var pct = d.budget > 0 ? Math.round(d.spent / d.budget * 100) : 0;
+    L.push('ALKANSYAKO - ULAT NG GASTOS');
+    L.push('Buwan   : ' + d.label);
+    L.push('Na-save : ' + fmtDateLong(d.now) + ' ' + fmtTime(d.now));
+    L.push(eq);
+    L.push('');
+    L.push(padR('Buwanang budget',20) + padL(PHP.format(d.budget),16));
+    L.push(padR('Nagastos',20) + padL(PHP.format(d.spent),16));
+    L.push(padR('Natitira',20) + padL(PHP.format(d.remaining),16));
+    L.push(padR('Nagamit na budget',20) + padL(pct + '%',16));
+    L.push('');
+    L.push('AYON SA KATEGORYA');
+    L.push(dash);
+    Object.keys(CATEGORIES).forEach(function(k){
+      var amt = d.sums[k] || 0;
+      var p = d.spent > 0 ? Math.round(amt / d.spent * 100) : 0;
+      L.push(padR(CATEGORIES[k].label,20) + padL(PHP.format(amt),16) + padL(p + '%',6));
+    });
+    L.push('');
+    L.push('MGA TRANSAKSYON (' + d.txs.length + ')');
+    L.push(dash);
+    if(!d.txs.length) L.push('Walang gastos sa buwang ito.');
+    d.txs.forEach(function(t){
+      var cat = CATEGORIES[t.category] || CATEGORIES.iba;
+      L.push(padR(formatDateShort(t.date),8) + padR(cat.label,18) + padL(PHP.format(t.amount),14) + '  ' + (t.note || ''));
+    });
+    L.push(dash);
+    L.push('Gawa sa AlkansyaKo');
+    return '﻿' + L.join('\r\n') + '\r\n';
+  }
+
+  /* JPEG */
+  function makeIconCanvas(size){
+    var c = document.createElement('canvas'); c.width = c.height = size;
+    var x = c.getContext('2d'), k = size / 256;
+    x.scale(k, k);
+    var g = x.createLinearGradient(0,0,256,256);
+    g.addColorStop(0,'#7c3aed'); g.addColorStop(.55,'#3b82f6'); g.addColorStop(1,'#ec4899');
+    rr(x,0,0,256,256,58); x.fillStyle = g; x.fill();
+    rr(x,50,73,156,110,22); x.fillStyle = 'rgba(255,255,255,.95)'; x.fill();
+    x.fillStyle = 'rgba(124,58,237,.22)'; x.fillRect(50,99,156,10);
+    x.beginPath(); x.arc(176,141,13,0,Math.PI*2); x.fillStyle = '#7c3aed'; x.fill();
+    return c;
+  }
+  function isDark(){
+    var m = (getComputedStyle(document.body).backgroundColor || '').match(/\d+/g);
+    if(!m) return false;
+    return (0.299*m[0] + 0.587*m[1] + 0.114*m[2]) < 110;
+  }
+  function loadFonts(){
+    if(!(document.fonts && document.fonts.load)) return Promise.resolve();
+    var p = Promise.all([
+      document.fonts.load('700 30px "Space Grotesk"'),
+      document.fonts.load('400 20px Inter'),
+      document.fonts.load('600 20px Inter')
+    ]).catch(function(){});
+    return Promise.race([p, new Promise(function(r){ setTimeout(r, 1500); })]);
+  }
+  var PAL = {
+    light:{ bg:['#ddd6fe','#bfdbfe','#fbcfe8'], blobs:['#a78bfa','#60a5fa','#f9a8d4'], card:'rgba(255,255,255,0.55)', border:'rgba(255,255,255,0.9)',
+            fg:'#211c35', muted:'rgba(33,28,53,0.62)', track:'rgba(33,28,53,0.10)', ok:'#15803d', warn:'#b45309', bad:'#be123c', sep:'rgba(33,28,53,0.10)' },
+    dark:{  bg:['#2e1065','#1e3a5f','#701a42'], blobs:['#7c3aed','#2563eb','#be185d'], card:'rgba(24,20,42,0.55)', border:'rgba(255,255,255,0.16)',
+            fg:'#f1edff', muted:'rgba(241,237,255,0.66)', track:'rgba(255,255,255,0.14)', ok:'#4ade80', warn:'#fbbf24', bad:'#fb7185', sep:'rgba(255,255,255,0.12)' }
+  };
+  var FD = '"Space Grotesk","Segoe UI",Roboto,Arial,sans-serif';
+  var FB = 'Inter,"Segoe UI",Roboto,Arial,sans-serif';
+
+  function buildJpeg(d){
+    return loadFonts().then(function(){
+      var P = isDark() ? PAL.dark : PAL.light;
+      var W = 1080, M = 56, PAD = 40, X0 = M + PAD, XR = W - M - PAD, CW = W - 2*M;
+      var ROW = 64, MAXROWS = 24;
+      var list = d.txs.slice(0, MAXROWS), extra = d.txs.length - list.length;
+      var txRows = Math.max(list.length, 1) + (extra > 0 ? 1 : 0);
+      var catKeys = Object.keys(CATEGORIES);
+      var yHead = M, hHead = 130;
+      var ySum = yHead + hHead, hSum = 250;
+      var yCat = ySum + hSum + 24, hCat = 84 + catKeys.length * 60 + 16;
+      var yTx = yCat + hCat + 24, hTx = 84 + txRows * ROW + 16;
+      var H = yTx + hTx + 72 + M;
+
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      var c = cv.getContext('2d');
+      c.textBaseline = 'alphabetic';
+
+      var g = c.createLinearGradient(0,0,W,H);
+      g.addColorStop(0,P.bg[0]); g.addColorStop(.5,P.bg[1]); g.addColorStop(1,P.bg[2]);
+      c.fillStyle = g; c.fillRect(0,0,W,H);
+      function blob(cx,cy,r,col,a){
+        var rg = c.createRadialGradient(cx,cy,0,cx,cy,r);
+        rg.addColorStop(0,col); rg.addColorStop(1,col + '00');
+        c.globalAlpha = a; c.fillStyle = rg; c.fillRect(cx-r,cy-r,2*r,2*r); c.globalAlpha = 1;
+      }
+      blob(W*.1, H*.04, 560, P.blobs[0], .75);
+      blob(W*.95, H*.45, 520, P.blobs[1], .6);
+      blob(W*.2, H*.92, 560, P.blobs[2], .5);
+
+      function glass(x,y,w,h){
+        rr(c,x,y,w,h,30); c.fillStyle = P.card; c.fill();
+        c.lineWidth = 2; c.strokeStyle = P.border; c.stroke();
+      }
+      function fit(text, maxW){
+        if(c.measureText(text).width <= maxW) return text;
+        while(text.length > 1 && c.measureText(text + '…').width > maxW) text = text.slice(0,-1);
+        return text + '…';
+      }
+      function text(str,x,y,font,color,align){
+        c.font = font; c.fillStyle = color; c.textAlign = align || 'left'; c.fillText(str,x,y);
+      }
+
+      /* Header */
+      c.drawImage(makeIconCanvas(256), M, yHead, 68, 68);
+      text('AlkansyaKo', M + 88, yHead + 34, '700 40px ' + FD, P.fg);
+      text('Ulat ng gastos · ' + d.label, M + 88, yHead + 66, '500 22px ' + FB, P.muted);
+      text(fmtDateLong(d.now), W - M, yHead + 30, '500 20px ' + FB, P.muted, 'right');
+      text('Na-save ' + fmtTime(d.now), W - M, yHead + 58, '500 20px ' + FB, P.muted, 'right');
+
+      /* Summary */
+      glass(M, ySum, CW, hSum);
+      var pct = d.budget > 0 ? d.spent / d.budget : (d.spent > 0 ? 1 : 0);
+      var over = d.spent > d.budget;
+      var ringColor = over ? P.bad : (pct >= 0.7 ? P.warn : P.ok);
+      var cx = X0 + 94, cy = ySum + hSum / 2, R = 84;
+      c.lineWidth = 20; c.lineCap = 'round';
+      c.strokeStyle = P.track; c.beginPath(); c.arc(cx,cy,R,0,Math.PI*2); c.stroke();
+      if(pct > 0){
+        c.strokeStyle = ringColor; c.beginPath();
+        c.arc(cx,cy,R,-Math.PI/2,-Math.PI/2 + Math.PI*2*Math.min(pct,1)); c.stroke();
+      }
+      c.lineCap = 'butt';
+      text('NATITIRA', cx, cy - 24, '600 16px ' + FB, P.muted, 'center');
+      var remStr = PHP.format(d.remaining), fs = 34;
+      while(fs > 16){ c.font = '700 ' + fs + 'px ' + FD; if(c.measureText(remStr).width <= 132) break; fs -= 2; }
+      text(remStr, cx, cy + 14, '700 ' + fs + 'px ' + FD, over ? P.bad : P.fg, 'center');
+      text(d.txs.length + (d.txs.length === 1 ? ' transaksyon' : ' na transaksyon'), cx, cy + 42, '500 16px ' + FB, P.muted, 'center');
+
+      var cx2 = cx + R + 58;
+      text('Buwanang budget', cx2, cy - 46, '500 24px ' + FB, P.muted);
+      text(PHP.format(d.budget), XR, cy - 44, '700 30px ' + FD, P.fg, 'right');
+      text('Nagastos ngayong buwan', cx2, cy + 6, '500 24px ' + FB, P.muted);
+      text(PHP.format(d.spent), XR, cy + 8, '700 30px ' + FD, P.fg, 'right');
+      c.fillStyle = ringColor; c.beginPath(); c.arc(cx2 + 7, cy + 52, 7, 0, Math.PI*2); c.fill();
+      var status = over
+        ? 'Lumagpas sa budget ng ' + PHP.format(d.spent - d.budget)
+        : Math.round(pct * 100) + '% ng budget ang nagamit';
+      text(status, cx2 + 24, cy + 60, '600 22px ' + FB, over ? P.bad : P.muted);
+
+      /* Categories */
+      glass(M, yCat, CW, hCat);
+      text('Ayon sa kategorya', X0, yCat + 52, '700 30px ' + FD, P.fg);
+      var maxSum = 1;
+      catKeys.forEach(function(k){ if(d.sums[k] > maxSum) maxSum = d.sums[k]; });
+      catKeys.forEach(function(k, i){
+        var cat = CATEGORIES[k], amt = d.sums[k] || 0, ry = yCat + 84 + i * 60;
+        var p = d.spent > 0 ? Math.round(amt / d.spent * 100) : 0;
+        c.fillStyle = cat.color; c.beginPath(); c.arc(X0 + 14, ry + 20, 14, 0, Math.PI*2); c.fill();
+        text(cat.label, X0 + 44, ry + 18, '600 22px ' + FB, P.fg);
+        text(PHP.format(amt) + (d.spent > 0 ? '  ·  ' + p + '%' : ''), XR, ry + 18, '500 21px ' + FB, P.muted, 'right');
+        var bx = X0 + 44, bw = XR - bx;
+        rr(c,bx,ry + 30,bw,10,5); c.fillStyle = P.track; c.fill();
+        var fw = Math.round(bw * (amt / maxSum));
+        if(fw > 0){ rr(c,bx,ry + 30,Math.max(fw,10),10,5); c.fillStyle = cat.color; c.fill(); }
+      });
+
+      /* Transactions */
+      glass(M, yTx, CW, hTx);
+      text('Mga transaksyon', X0, yTx + 52, '700 30px ' + FD, P.fg);
+      text(d.label, XR, yTx + 52, '500 20px ' + FB, P.muted, 'right');
+      if(!list.length){
+        text('Walang gastos sa buwang ito.', W / 2, yTx + 84 + 40, '500 22px ' + FB, P.muted, 'center');
+      }
+      list.forEach(function(t, i){
+        var cat = CATEGORIES[t.category] || CATEGORIES.iba, ry = yTx + 84 + i * ROW;
+        if(i > 0){ c.fillStyle = P.sep; c.fillRect(X0, ry, XR - X0, 1); }
+        text(formatDateShort(t.date), X0, ry + 38, '500 20px ' + FB, P.muted);
+        c.fillStyle = cat.color; c.beginPath(); c.arc(X0 + 128, ry + 32, 11, 0, Math.PI*2); c.fill();
+        var amtStr = PHP.format(t.amount);
+        c.font = '700 22px ' + FD; var aw = c.measureText(amtStr).width;
+        c.font = '600 22px ' + FB;
+        var note = fit(t.note || cat.label, XR - aw - 24 - (X0 + 156));
+        text(note, X0 + 156, ry + 30, '600 22px ' + FB, P.fg);
+        text(cat.label, X0 + 156, ry + 54, '500 17px ' + FB, P.muted);
+        text(amtStr, XR, ry + 38, '700 22px ' + FD, P.fg, 'right');
+      });
+      if(extra > 0){
+        text('+' + extra + ' pa. Nasa CSV ang kumpletong listahan.', W / 2, yTx + 84 + list.length * ROW + 40, '500 20px ' + FB, P.muted, 'center');
+      }
+
+      text('Ginawa sa AlkansyaKo', W / 2, yTx + hTx + 44, '500 20px ' + FB, P.muted, 'center');
+
+      return new Promise(function(resolve, reject){
+        cv.toBlob(function(b){ b ? resolve(b) : reject(new Error('toBlob')); }, 'image/jpeg', 0.92);
+      });
+    });
+  }
+
+  /* ---------- Save As: delivery ---------- */
+  var downloadsPromise = null;
+  function getDownloads(){
+    if(!IN_CLAUDE) return Promise.resolve(null);
+    if(!downloadsPromise){
+      downloadsPromise = window.claude.use('downloads').catch(function(){ return null; });
+    }
+    return downloadsPromise;
+  }
+  function saveFile(filename, data){
+    var ext = filename.split('.').pop().toLowerCase();
+    return getDownloads().then(function(dl){
+      if(dl){
+        return dl.save({ filename: filename, data: data }).then(function(){ showToast('Na-save: ' + filename); });
+      }
+      if(IN_CLAUDE){ showToast('Hindi available ang pag-save dito.'); return; }
+      var blob = (data instanceof Blob) ? data : new Blob([data], { type: MIME[ext] || 'text/plain' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = filename; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+      showToast('Na-download: ' + filename);
+    });
+  }
+  function doSave(fmt){
+    var d = monthData();
+    var base = 'alkansyako-' + d.key;
+    var job;
+    if(fmt === 'jpg') job = buildJpeg(d).then(function(b){ return saveFile(base + '.jpg', b); });
+    else if(fmt === 'txt') job = saveFile(base + '.txt', buildTxt(d));
+    else job = saveFile(base + '.csv', buildCsv(d));
+    return job.catch(function(err){
+      if(err && err.code === 'declined') return;
+      showToast('Hindi na-save ang file. Subukan ulit.');
+    });
+  }
+
+  function openMenu(){
+    saveMenuHeadEl.textContent = 'Ulat ng ' + monthLabel(viewDate);
+    saveMenuEl.hidden = false;
+    saveBtnEl.setAttribute('aria-expanded','true');
+  }
+  function closeMenu(){
+    saveMenuEl.hidden = true;
+    saveBtnEl.setAttribute('aria-expanded','false');
+  }
+  saveBtnEl.addEventListener('click', function(){ if(saveMenuEl.hidden) openMenu(); else closeMenu(); });
+  saveMenuEl.addEventListener('click', function(e){
+    var b = e.target.closest('[data-format]');
+    if(!b) return;
+    closeMenu();
+    doSave(b.getAttribute('data-format'));
+  });
+  document.addEventListener('click', function(e){ if(!saveWrapEl.contains(e.target)) closeMenu(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closeMenu(); if(!budgetBackdropEl.hidden) budgetBackdropEl.hidden = true; }
+  });
+
+  /* In the artifact viewer, saving needs the downloads capability. A normal browser or installed app always can. */
+  if(IN_CLAUDE){
+    getDownloads().then(function(dl){ saveWrapEl.hidden = !dl; });
+  } else {
+    saveWrapEl.hidden = false;
+  }
+
+  /* ---------- Install ---------- */
+  var deferredPrompt = null;
+  var desktopInstall = null;
+  function showInstall(){ if(!IS_STANDALONE) installBtnEl.hidden = false; }
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    showInstall();
+  });
+  window.addEventListener('appinstalled', function(){
+    deferredPrompt = null;
+    installBtnEl.hidden = true;
+    showToast('Na-install na ang AlkansyaKo!');
+  });
+  installBtnEl.addEventListener('click', function(){
+    if(deferredPrompt){
+      var p = deferredPrompt;
+      deferredPrompt = null;
+      p.prompt();
+      p.userChoice.then(function(){ installBtnEl.hidden = true; });
+    } else if(desktopInstall){
+      desktopInstall.request().then(function(state){
+        if(state === 'installed'){ installBtnEl.hidden = true; showToast('Ini-install ang AlkansyaKo...'); }
+        else if(state === 'failed' || state === 'unavailable'){ showToast('Hindi ma-install ngayon. Subukan ulit mamaya.'); }
+      }).catch(function(){ showToast('Hindi ma-install ngayon. Subukan ulit mamaya.'); });
+    }
+  });
+
+  /* Installing from the Claude desktop app (Windows and Mac). */
+  if(IN_CLAUDE){
+    window.claude.use('desktop').then(function(dk){
+      if(!dk) return;
+      if(dk.app && dk.app.dock){
+        try{ dk.app.dock.setIcon(makeIconCanvas(256).toDataURL('image/png')).catch(function(){}); }catch(e){}
+      }
+      if(dk.install && !IS_STANDALONE){
+        dk.install.state().then(function(st){
+          if(st === 'available'){ desktopInstall = dk.install; showInstall(); }
+        }).catch(function(){});
+      }
+    }).catch(function(){});
+  }
+
+  dateInputEl.value = todayISO();
+  render();
+  startClock();
+})();
+</script>
+
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
 }
-
-function orderText(){
-  return [
-    `ORDER ${order.code}`,`Store: ${CONFIG.storeName}`,`Pangalan: ${order.name}`,`Contact: ${order.contact}`,
-    ...(order.email?[`Email: ${order.email}`]:[]),'','Items:',
-    ...order.items.map(i=>`- ${i.name} (${i.platform}) x${i.qty} = ${peso(i.price*i.qty)}`),
-    '',`TOTAL: ${peso(order.total)}`,`GCash ref no.: ${refDigits()}`,'',
-    'Paki-send ng download link pagkatapos ma-confirm ang bayad. Salamat!'
-  ].join('\n');
-}
-
-function loadHistory(){try{const h=JSON.parse(localStorage.getItem(HKEY)||'[]');return Array.isArray(h)?h:[];}catch(e){return [];}}
-function recordOrder(text){
-  const h=loadHistory();
-  if(h.some(o=>o.code===order.code))return;
-  h.unshift({code:order.code,date:new Date().toLocaleString('en-PH'),total:order.total,text});
-  try{localStorage.setItem(HKEY,JSON.stringify(h.slice(0,20)));}catch(e){}
-  renderHistory();
-}
-function renderHistory(){
-  const h=loadHistory();
-  $('history').innerHTML=h.length?h.map(o=>`<div class="crow">
-<div><b class="code">${esc(o.code)}</b><div class="muted small">${esc(o.date)} · ${peso(o.total)}</div></div>
-<button class="ghost sm" data-copyh="${esc(o.code)}">Copy order</button></div>`).join(''):'<p class="muted">Wala pang order sa device na ito.</p>';
-}
-
-function sendOrder(openWin){
-  if(!order)return;
-  if(refDigits().length<8){toast('Ilagay ang GCash reference number (hindi bababa sa 8 numero).');$('refNo').focus();return;}
-  const text=orderText();
-  if(openWin)window.open(CONFIG.messengerUrl,'_blank','noopener');
-  copyText(text).then(ok=>toast(ok?'Nakopya ang order. I-paste sa Messenger.':'Hindi ma-copy. Kopyahin nang manual.'));
-  recordOrder(text);
-}
-
-document.addEventListener('click',e=>{
-  const add=e.target.closest('[data-add]');if(add){addToCart(add.dataset.add);return;}
-  const det=e.target.closest('[data-details]');if(det){showDetails(det.dataset.details);return;}
-  const inc=e.target.closest('[data-inc]');if(inc){changeQty(inc.dataset.inc,1);return;}
-  const dec=e.target.closest('[data-dec]');if(dec){changeQty(dec.dataset.dec,-1);return;}
-  const rm=e.target.closest('[data-rm]');if(rm){removeItem(rm.dataset.rm);return;}
-  const ch=e.target.closest('[data-copyh]');if(ch){const o=loadHistory().find(x=>x.code===ch.dataset.copyh);if(o)copyText(o.text).then(ok=>toast(ok?'Nakopya ang order.':'Hindi ma-copy.'));}
-});
-document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;renderProducts();}));
-$('search').addEventListener('input',()=>{query=$('search').value.trim().toLowerCase();renderProducts();});
-$('sort').addEventListener('change',()=>{sort=$('sort').value;renderProducts();});
-$('dlgX').onclick=closeDetails;
-$('cartTop').onclick=()=>$('cartSec').scrollIntoView({behavior:'smooth'});
-
-$('toCheckout').onclick=()=>{$('checkout').hidden=false;$('checkout').scrollIntoView({behavior:'smooth'});};
-$('payBtn').onclick=()=>{
-  if(!cart.length){toast('Walang laman ang cart.');return;}
-  const name=$('bName').value.trim(), contact=$('bContact').value.trim(), email=$('bEmail').value.trim();
-  if(name.length<2){toast('Ilagay ang buong pangalan.');return;}
-  if(!validContact(contact)){toast('Ilagay ang mobile number (09xxxxxxxxx) o Messenger name.');return;}
-  if(email&&!EMAIL.test(email)){toast('Mali ang format ng email.');return;}
-  if(!$('agree').checked){toast('Basahin at sang-ayunan muna ang Terms.');return;}
-  order={code:makeCode(),name,contact,email,total:total(),
-    items:cart.map(c=>{const p=CATALOG.find(x=>x.id===c.id);return {name:p.name,platform:p.platform,price:p.price,qty:c.qty};})};
-  orderKey=JSON.stringify(cart);
-  $('payAmount').textContent=peso(order.total);
-  $('gNum').textContent=CONFIG.gcashNumber;
-  $('gName').textContent=CONFIG.gcashName;
-  $('oCode').textContent=order.code;
-  $('refNo').value='';
-  $('payment').hidden=false;
-  $('payment').scrollIntoView({behavior:'smooth'});
-};
-$('copyAmt').onclick=()=>{if(order)copyText(String(order.total)).then(ok=>toast(ok?'Nakopya ang amount.':'Hindi ma-copy.'));};
-$('copyNum').onclick=()=>copyText(CONFIG.gcashNumber).then(ok=>toast(ok?'Nakopya ang GCash number.':'Hindi ma-copy.'));
-$('copyOrder').onclick=()=>sendOrder(false);
-$('openMsgr').onclick=()=>sendOrder(true);
-$('doneBtn').onclick=()=>{
-  if(!order){toast('Walang aktibong order.');return;}
-  if(!loadHistory().some(o=>o.code===order.code)){toast('I-copy muna ang order bago tapusin.');return;}
-  cart=[];order=null;orderKey='';
-  renderCart();
-  $('payment').hidden=true;$('checkout').hidden=true;
-  $('bName').value='';$('bContact').value='';$('bEmail').value='';$('agree').checked=false;
-  renderHistory();
-  toast('Salamat! Hintayin ang confirmation sa Messenger.');
-};
-
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false;});
-window.addEventListener('appinstalled',()=>{deferredPrompt=null;$('installBtn').hidden=true;toast('Na-install na ang app. Salamat!');});
-$('installBtn').onclick=async()=>{
-  if(!deferredPrompt){toast('Gamitin ang menu ng browser at piliin ang "Install app."');return;}
-  deferredPrompt.prompt();
-  try{await deferredPrompt.userChoice;}catch(e){}
-  deferredPrompt=null;$('installBtn').hidden=true;
-};
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{});}
-document.title=CONFIG.storeName;
-$('storeName').textContent=CONFIG.storeName;
-$('footName').textContent=CONFIG.storeName;
-$('year').textContent=new Date().getFullYear();
-$('setupWarn').hidden=SETUP_OK;
-$('maxNote').textContent=`Maximum ${CONFIG.maxQty} bawat item.`;
-renderProducts();
-renderCart();
-renderHistory();
 </script>
 </body>
 </html>
